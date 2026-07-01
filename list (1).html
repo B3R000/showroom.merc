@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: showroom
+  profiles:
+    active: dev
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 5MB
+  messages:
+    basename: messages
+    encoding: UTF-8
+  cache:
+    type: simple
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
+
+showroom:
+  name: "Mercedes-Benz Tbilisi Workshop"
+  support-email: "service@mercedes-workshop.ge"
+  featured-limit: 3
+  upload-dir: "uploads"
+
+workshop:
+  inspection-report-rate-ms: 60000
+
+logging:
+  level:
+    ge.tsu.mercedes: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/showroom.log
